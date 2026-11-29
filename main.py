@@ -25,4 +25,3 @@ def main():
             actions[choice](data)
         else:
             print("Wrong choice.")
-kokoko 
