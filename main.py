@@ -4,6 +4,23 @@ from datetime import datetime
 
 #-----------main page------------
 
+
+# ---------- Save and load ----------
+def load_data():
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {"menu": {}, "bills": []}
+
+
+def save_data(data):
+# Write to a temporary file first, so a crash cannot damage the old data
+    temp_file = DATA_FILE + ".tmp"
+    with open(temp_file, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+    os.replace(temp_file, DATA_FILE)
+
+
 def main():
     action = {
         "1":add_dish,
@@ -25,3 +42,6 @@ def main():
             actions[choice](data)
         else:
             print("Wrong choice.")
+
+if __name__ == "__main__":
+    main()
